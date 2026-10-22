@@ -6,18 +6,18 @@ import { Facebook, Instagram, Twitter, Youtube, Mail, MapPin, Phone, Heart } fro
 
 const footerLinks = {
     "Quick Links": [
-        { name: "Home", href: "#home" },
-        { name: "About Us", href: "#about" },
-        { name: "Programs", href: "#programs" },
-        { name: "Impact", href: "#impact" },
-        { name: "Contact", href: "#contact" },
+        { name: "Home", href: "/" },
+        { name: "About Us", href: "/#about" },
+        { name: "Skill Courses", href: "/courses" },
+        { name: "Causes", href: "/#causes" },
+        { name: "Contact", href: "/#contact" },
     ],
     Programs: [
-        { name: "Education", href: "#programs" },
-        { name: "Healthcare", href: "#programs" },
-        { name: "Skill Development", href: "#programs" },
-        { name: "Legal Aid", href: "#programs" },
-        { name: "Social Reform", href: "#programs" },
+        { name: "Skill & Vocational Courses", href: "/courses" },
+        { name: "Education & Literacy", href: "/#causes" },
+        { name: "Healthcare & Wellness", href: "/#causes" },
+        { name: "Women Empowerment", href: "/#causes" },
+        { name: "Legal & Social Aid", href: "/#contact" },
     ],
     "Support Us": [
         { name: "Donate Now", href: "#donate" },

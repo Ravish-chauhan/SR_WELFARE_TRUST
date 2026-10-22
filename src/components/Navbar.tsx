@@ -77,20 +77,20 @@ export default function Navbar() {
     return (
         <nav className="sticky top-0 left-0 right-0 z-50 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.08)] border-b border-black/[0.03]">
 
-            {/* ── Mobile-only Scholarship Ticker ─────────────────── */}
+            {/* ── Mobile-only Courses Ticker ─────────────────── */}
             <div className="lg:hidden overflow-hidden bg-[#366861] py-1.5">
                 <div className="ticker-track flex whitespace-nowrap">
                     {[0, 1].map((i) => (
                         <div key={i} className="ticker-content flex items-center gap-8 pr-8">
                             {[
-                                "🎓 NEW: NEET Scholarship Test by SR Welfare Trust - Apply Now!",
-                                "📚 Scholarship for Class 10th-12th & Droppers - Limited Seats!",
-                                "🏆 Offline Test · Full Study Support · Mentorship Included",
-                                "📝 Register at /scholarship-test",
+                                "🎓 Admissions Open: Professional Vocational & Skill Courses – Enroll Now!",
+                                "✂️ Silayi & Tailoring · 💻 Basic Computing & Graphic Design · 📱 Mobile Repair",
+                                "📈 Digital Marketing · 📊 Tally GST · 💄 Makeup & Mehendi Artistry",
+                                "🏆 Recognized Certification · 100% Practical Training · Register at /courses",
                             ].map((msg) => (
-                                <Link key={msg} href="/scholarship-test"
+                                <Link key={msg} href="/courses"
                                     className="inline-flex items-center gap-2 text-white text-[11px] font-medium hover:text-yellow-200 transition-colors">
-                                    <span className="w-1.5 h-1.5 bg-red-400 rounded-full animate-pulse flex-shrink-0" />
+                                    <span className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse flex-shrink-0" />
                                     {msg}
                                 </Link>
                             ))}
@@ -154,14 +154,14 @@ export default function Navbar() {
                                     <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] rounded-full bg-gradient-to-r from-primary to-accent w-0 group-hover:w-1/2 transition-all duration-300" />
                                 </Link>
                             ))}
-                            {/* Scholarship link — desktop */}
+                            {/* Courses link — desktop */}
                             <Link
-                                href="/scholarship-test"
+                                href="/courses"
                                 className="relative px-2 xl:px-3 py-2 text-[12px] xl:text-[14px] font-semibold tracking-wide uppercase text-[#366861] hover:text-[#2a5048] transition-all duration-300 rounded-lg group"
                             >
-                                Scholarship
-                                {/* Red NEW dot */}
-                                <span className="absolute top-1 right-0.5 w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                                Courses
+                                {/* Accent NEW dot */}
+                                <span className="absolute top-1 right-0.5 w-2 h-2 bg-accent rounded-full animate-pulse" />
                                 <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] rounded-full bg-[#366861] w-0 group-hover:w-1/2 transition-all duration-300" />
                             </Link>
                         </div>
@@ -250,14 +250,14 @@ export default function Navbar() {
                 >
                     <div className="flex flex-col h-full pt-24 px-6 pb-8">
                         <div className="flex flex-col space-y-2 overflow-y-auto flex-grow">
-                            {/* Scholarship — mobile menu (TOP) */}
+                            {/* Courses — mobile menu (TOP) */}
                             <Link
-                                href="/scholarship-test"
+                                href="/courses"
                                 onClick={() => setIsOpen(false)}
                                 className="flex items-center justify-between py-4 border-b border-border-light"
                             >
-                                <span className="text-xl font-bold uppercase tracking-widest text-[#366861]">Scholarship Test</span>
-                                <span className="flex items-center gap-1.5 px-2.5 py-1 bg-red-500 rounded-full text-white text-[10px] font-bold uppercase tracking-wider animate-pulse">
+                                <span className="text-xl font-bold uppercase tracking-widest text-[#366861]">Skill Courses</span>
+                                <span className="flex items-center gap-1.5 px-2.5 py-1 bg-accent rounded-full text-white text-[10px] font-bold uppercase tracking-wider animate-pulse">
                                     <span className="w-1.5 h-1.5 bg-white rounded-full" />
                                     New
                                 </span>
