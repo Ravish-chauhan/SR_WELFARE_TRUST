@@ -207,8 +207,9 @@ export default function CoursesPage() {
                             Explore All Courses
                         </a>
                         <button
+                            type="button"
                             onClick={() => handleOpenEnquiry()}
-                            className="px-6 sm:px-8 py-3.5 bg-white hover:bg-slate-50 text-[#2b7a78] border border-[#2b7a78]/30 font-bold text-sm uppercase tracking-wider rounded-full shadow-sm hover:shadow active:scale-95 transition-all duration-150 flex items-center gap-2 cursor-pointer"
+                            className="px-6 sm:px-8 py-3.5 bg-white hover:bg-slate-50 text-[#2b7a78] border border-[#2b7a78]/30 font-bold text-sm uppercase tracking-wider rounded-full shadow-sm hover:shadow active:scale-95 transition-all duration-150 flex items-center gap-2 cursor-pointer touch-manipulation select-none"
                         >
                             <Phone className="w-4 h-4 text-[#d4868e]" />
                             Book Counseling
@@ -303,7 +304,7 @@ export default function CoursesPage() {
                         {filteredCourses.map((course) => (
                             <div
                                 key={course.id}
-                                className="bg-white rounded-3xl overflow-hidden border border-black/[0.06] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col group hover:-translate-y-1"
+                                className="bg-white rounded-3xl overflow-hidden border border-black/[0.06] shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col group lg:hover:-translate-y-1"
                             >
                                 {/* Image Container */}
                                 <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-100">
@@ -377,17 +378,17 @@ export default function CoursesPage() {
                                         <button
                                             type="button"
                                             onClick={() => setDetailCourse(course)}
-                                            className="flex-1 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-95 text-[#1a3a3a] text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-150 text-center cursor-pointer"
+                                            className="flex-1 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-95 text-[#1a3a3a] text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-150 text-center cursor-pointer touch-manipulation select-none"
                                         >
                                             View Syllabus
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => handleOpenEnquiry(course)}
-                                            className="group/btn flex-1 py-2.5 px-3 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md shadow-[#2b7a78]/20 hover:shadow-lg transition-all duration-150 text-center flex items-center justify-center gap-1 cursor-pointer"
+                                            className="group/btn flex-1 py-2.5 px-3 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md shadow-[#2b7a78]/20 hover:shadow-lg transition-all duration-150 text-center flex items-center justify-center gap-1 cursor-pointer touch-manipulation select-none"
                                         >
                                             <span>Enquire Now</span>
-                                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
+                                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 pointer-events-none" />
                                         </button>
                                     </div>
                                 </div>
@@ -660,7 +661,7 @@ export default function CoursesPage() {
                                         setDetailCourse(null);
                                         handleOpenEnquiry(c);
                                     }}
-                                    className="group/btn w-full sm:flex-1 py-3.5 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] active:scale-[0.98] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all duration-150 text-center flex items-center justify-center gap-1.5 cursor-pointer"
+                                    className="group/btn w-full sm:flex-1 py-3.5 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] active:scale-[0.98] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all duration-150 text-center flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation select-none"
                                 >
                                     <span>Apply For This Course Now</span>
                                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />

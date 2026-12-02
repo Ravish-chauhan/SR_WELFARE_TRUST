@@ -61,7 +61,7 @@ export default function Navbar() {
             document.body.style.overflow = "";
             if (fab) {
                 fab.style.opacity = "1";
-                fab.style.pointerEvents = "auto";
+                fab.style.pointerEvents = "";
             }
         }
 
@@ -69,7 +69,7 @@ export default function Navbar() {
             document.body.style.overflow = "";
             if (fab) {
                 fab.style.opacity = "1";
-                fab.style.pointerEvents = "auto";
+                fab.style.pointerEvents = "";
             }
         };
     }, [isOpen]);
@@ -246,7 +246,7 @@ export default function Navbar() {
 
                 {/* Mobile Menu Overlay */}
                 <div
-                    className={`lg:hidden fixed inset-0 bg-white z-40 transition-transform duration-500 ease-in-out transform ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+                    className={`lg:hidden fixed inset-0 bg-white z-40 transition-transform duration-500 ease-in-out transform ${isOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"}`}
                 >
                     <div className="flex flex-col h-full pt-24 px-6 pb-8">
                         <div className="flex flex-col space-y-2 overflow-y-auto flex-grow">

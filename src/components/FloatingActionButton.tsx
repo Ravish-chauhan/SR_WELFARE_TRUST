@@ -10,6 +10,7 @@ export default function FloatingActionButton() {
 
   // Add paths here if you want to hide the FAB on certain pages
   const hiddenPages: string[] = ["/scholarship-test"];
+  const hideOnMobilePages: string[] = ["/courses"];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -24,21 +25,24 @@ export default function FloatingActionButton() {
   }, []);
 
   if (hiddenPages.includes(pathname || "")) return null;
+  const hideOnMobile = hideOnMobilePages.some((p) => pathname?.startsWith(p));
 
   return (
     <div
       id="fab-wrapper"
-      className="fixed bottom-12 right-6 sm:bottom-8 sm:right-8 z-50 flex flex-col items-end pointer-events-none"
+      className={`fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-50 ${
+        hideOnMobile ? "hidden lg:flex" : "flex"
+      } flex-col items-end pointer-events-none`}
       onClick={(e) => {
         if (open) e.stopPropagation();
       }}
     >
       {/* Options */}
       <div
-        className={`flex flex-col items-end mb-4 space-y-3 transition-all duration-500 ${
+        className={`flex flex-col items-end mb-4 space-y-3 transition-all duration-300 ${
           open
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 translate-y-4 pointer-events-none"
+            ? "opacity-100 translate-y-0 pointer-events-auto visible"
+            : "opacity-0 translate-y-4 pointer-events-none invisible"
         }`}
       >
         <button
