@@ -2,8 +2,8 @@ export interface Course {
     id: string;
     title: string;
     shortTitle: string;
-    category: "IT & Digital Skills" | "Vocational & Fashion" | "Beauty & Wellness" | "Commerce & Finance" | "Technical & Mechanical";
-    categorySlug: "it-digital" | "vocational" | "beauty" | "commerce" | "technical";
+    category: "IT & Digital Skills" | "Vocational & Fashion" | "Beauty & Wellness" | "Commerce & Finance" | "Technical & Mechanical" | "Healthcare & Paramedical";
+    categorySlug: "it-digital" | "vocational" | "beauty" | "commerce" | "technical" | "paramedical";
     badge: string;
     badgeColor: string;
     image: string;
@@ -15,17 +15,19 @@ export interface Course {
     summary: string;
     description: string;
     highlights: string[];
+    specializations?: string[];
     skillsLearned: string[];
     careerOpportunities: string[];
 }
 
-export const COURSE_CATEGORIES = [
-    { id: "all", label: "All Courses", count: 10 },
-    { id: "it-digital", label: "IT & Digital Skills", count: 3 },
-    { id: "vocational", label: "Vocational & Fashion", count: 2 },
-    { id: "beauty", label: "Beauty & Wellness", count: 2 },
-    { id: "commerce", label: "Commerce & Finance", count: 1 },
-    { id: "technical", label: "Technical & Mechanical", count: 2 },
+export const PARAMEDICAL_FIELDS = [
+    "DMLT (Medical Lab Technology & Pathology)",
+    "GDA (General Duty Assistant & Nursing Care)",
+    "OT & ICU Technician (Operation Theatre)",
+    "X-Ray, ECG & Diagnostic Imaging Assistant",
+    "Pharmacy & Medical Dispensing Assistant",
+    "Emergency Trauma & First-Aid Care",
+    "Not Sure Yet (Need Counseling)",
 ] as const;
 
 export const COURSES: Course[] = [
@@ -82,6 +84,54 @@ export const COURSES: Course[] = [
         ],
         skillsLearned: ["Commercial Pattern Making", "Bridal Couture", "Industrial Machine Work", "Fabric Grading", "Boutique Operations"],
         careerOpportunities: ["Master Tailor / Cutter", "Fashion Boutique Entrepreneur", "Sample Tailor in Export Houses", "Costume Tailor for Events"]
+    },
+    {
+        id: "paramedical-healthcare-course",
+        title: "Paramedical Sciences & Healthcare Technician Course",
+        shortTitle: "Paramedical Course",
+        category: "Healthcare & Paramedical",
+        categorySlug: "paramedical",
+        badge: "Healthcare Career",
+        badgeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-500/20",
+        image: "/images/courses/paramedical.jpg",
+        duration: "6 - 12 Months (Clinical & Lab Training)",
+        mode: "Medical Diagnostics Lab & Practical Ward",
+        level: "Job-Oriented Healthcare Program",
+        eligibility: "10th / 12th Pass (Science / PCB Preferred, Open to All)",
+        certification: "SR Welfare Trust Certified Paramedical & Allied Health Technician",
+        summary: "Hands-on allied healthcare training covering DMLT pathology lab diagnostics, patient care & nursing aid (GDA), ECG & vitals monitoring, OT assistance, and emergency first-aid.",
+        description: "With hospitals, pathology labs, and diagnostic clinics expanding rapidly across India, skilled paramedical technicians are in constant demand. This career-focused program trains students in clinical fundamentals, blood sample collection, lab diagnostics, bedside patient care, operation theatre support, and emergency first-aid through practical lab demonstrations and guided clinical exposure.",
+        highlights: [
+            "Human anatomy, physiology, medical terminology & hospital infection control",
+            "DMLT & Pathology Lab: Phlebotomy (blood collection), CBC, microscopy & sample handling",
+            "Patient Care & Nursing Aid (GDA): Checking BP, pulse, SpO2, temperature & bedside support",
+            "Operation Theatre (OT) Basics: Instrument sterilization, autoclaving & pre/post-op assistance",
+            "Diagnostic Tools: ECG lead placement, glucometer, nebulizer & vital signs monitoring",
+            "Emergency Trauma & First-Aid: CPR basics, wound dressing & biomedical waste safety"
+        ],
+        specializations: [
+            "DMLT (Medical Lab Technology)",
+            "General Duty Assistant (Nursing & Patient Care)",
+            "Operation Theatre (OT) Technician",
+            "X-Ray & ECG Diagnostic Assistant",
+            "Pharmacy & Dispensing Assistant",
+            "Emergency & First-Aid Care"
+        ],
+        skillsLearned: [
+            "Phlebotomy & Lab Diagnostics",
+            "Patient Vitals & Bedside Care",
+            "Sterilization & Infection Control",
+            "ECG & Medical Equipment Handling",
+            "Emergency First-Aid & CPR"
+        ],
+        careerOpportunities: [
+            "Pathology Lab Technician",
+            "Hospital Patient Care / GDA Assistant",
+            "Operation Theatre (OT) Assistant",
+            "Diagnostic Clinic & ECG Technician",
+            "Pharmacy & Medical Store Assistant",
+            "Community Health Support Worker"
+        ]
     },
     {
         id: "basic-computing-course",
@@ -300,3 +350,21 @@ export const COURSES: Course[] = [
         careerOpportunities: ["Automobile Service Technician", "Car Dealership Mechanic (Maruti, Hyundai, Tata)", "Garage & Workshop Entrepreneur", "EV Technician"]
     }
 ];
+
+const CATEGORY_DEFS = [
+    { id: "all", label: "All Courses" },
+    { id: "paramedical", label: "Healthcare & Paramedical" },
+    { id: "it-digital", label: "IT & Digital Skills" },
+    { id: "vocational", label: "Vocational & Fashion" },
+    { id: "beauty", label: "Beauty & Wellness" },
+    { id: "commerce", label: "Commerce & Finance" },
+    { id: "technical", label: "Technical & Mechanical" },
+] as const;
+
+export const COURSE_CATEGORIES = CATEGORY_DEFS.map((cat) => ({
+    ...cat,
+    count:
+        cat.id === "all"
+            ? COURSES.length
+            : COURSES.filter((course) => course.categorySlug === cat.id).length,
+}));

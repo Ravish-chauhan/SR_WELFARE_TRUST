@@ -46,6 +46,8 @@ interface CourseEnquiryData {
     course: string;
     category?: string;
     qualification?: string;
+    paramedicalField?: string;
+    scienceBackground?: string;
     preferredBatch?: string;
     message?: string;
     status: "pending" | "contacted" | "enrolled" | "cancelled";
@@ -600,6 +602,24 @@ export default function AdminPage() {
                                                         <span className="text-slate-300 font-medium">{enquiry.category || "General"}</span>
                                                     </div>
                                                 </div>
+
+                                                {/* Paramedical-specific fields if present */}
+                                                {(enquiry.paramedicalField || enquiry.scienceBackground) && (
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-lg bg-emerald-950/30 border border-emerald-500/20 text-xs">
+                                                        {enquiry.paramedicalField && (
+                                                            <div>
+                                                                <span className="text-emerald-400/80 block text-[10px] uppercase font-bold">Paramedical Field</span>
+                                                                <span className="text-emerald-200 font-medium">{enquiry.paramedicalField}</span>
+                                                            </div>
+                                                        )}
+                                                        {enquiry.scienceBackground && (
+                                                            <div>
+                                                                <span className="text-emerald-400/80 block text-[10px] uppercase font-bold">Science / Academic Background</span>
+                                                                <span className="text-emerald-200 font-medium">{enquiry.scienceBackground}</span>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                )}
 
                                                 {/* Message if any */}
                                                 {enquiry.message && (

@@ -8,6 +8,8 @@ export interface ICourseEnquiry extends Document {
     course: string;
     category?: string;
     qualification?: string;
+    paramedicalField?: string;
+    scienceBackground?: string;
     preferredBatch?: string;
     message?: string;
     status: "pending" | "contacted" | "enrolled" | "cancelled";
@@ -25,6 +27,8 @@ const CourseEnquirySchema = new Schema<ICourseEnquiry>(
         course: { type: String, required: true, trim: true },
         category: { type: String, trim: true },
         qualification: { type: String, trim: true },
+        paramedicalField: { type: String, trim: true },
+        scienceBackground: { type: String, trim: true },
         preferredBatch: { type: String, trim: true, default: "Flexible" },
         message: { type: String, trim: true },
         status: {

@@ -13,6 +13,8 @@ export async function POST(req: Request) {
             course,
             category,
             qualification,
+            paramedicalField,
+            scienceBackground,
             preferredBatch,
             message,
         } = body;
@@ -43,6 +45,8 @@ export async function POST(req: Request) {
             course: course.trim(),
             category: category ? category.trim() : undefined,
             qualification: qualification ? qualification.trim() : undefined,
+            paramedicalField: paramedicalField ? paramedicalField.trim() : undefined,
+            scienceBackground: scienceBackground ? scienceBackground.trim() : undefined,
             preferredBatch: preferredBatch ? preferredBatch.trim() : "Flexible",
             message: message ? message.trim() : undefined,
             status: "pending",

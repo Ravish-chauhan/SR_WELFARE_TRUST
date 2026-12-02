@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import {
     COURSES,
     COURSE_CATEGORIES,
+    PARAMEDICAL_FIELDS,
     Course,
 } from "@/data/coursesData";
 import {
@@ -41,8 +42,7 @@ export default function CoursesPage() {
     const [detailCourse, setDetailCourse] = useState<Course | null>(null);
 
     // Form states
-    const [formOpen, setFormOpen] = useState(false);
-    const [formData, setFormData] = useState({
+    const initialFormState = {
         name: "",
         phone: "",
         email: "",
@@ -50,12 +50,20 @@ export default function CoursesPage() {
         course: COURSES[0].title,
         category: COURSES[0].category,
         qualification: "10th Pass",
+        paramedicalField: "",
+        scienceBackground: "",
         preferredBatch: "Morning (9 AM - 12 PM)",
         message: "",
-    });
+    };
+    const [formOpen, setFormOpen] = useState(false);
+    const [formData, setFormData] = useState(initialFormState);
     const [submitting, setSubmitting] = useState(false);
     const [submitSuccess, setSubmitSuccess] = useState(false);
     const [submitError, setSubmitError] = useState("");
+
+    const isParamedicalCourse =
+        formData.category === "Healthcare & Paramedical" ||
+        formData.course.toLowerCase().includes("paramedical");
 
     // Lock background scroll and listen for Escape key when any modal is open
     useEffect(() => {
@@ -91,17 +99,21 @@ export default function CoursesPage() {
                 c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 c.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 c.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                c.skillsLearned.some((s) => s.toLowerCase().includes(searchQuery.toLowerCase()));
+                c.skillsLearned.some((s) => s.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (c.specializations?.some((sp) => sp.toLowerCase().includes(searchQuery.toLowerCase())) ?? false);
             return matchesCategory && matchesSearch;
         });
     }, [selectedCategory, searchQuery]);
 
     const handleOpenEnquiry = (course?: Course) => {
         if (course) {
+            const isPara = course.categorySlug === "paramedical";
             setFormData((prev) => ({
                 ...prev,
                 course: course.title,
                 category: course.category,
+                paramedicalField: isPara ? (prev.paramedicalField || PARAMEDICAL_FIELDS[0]) : "",
+                scienceBackground: isPara ? (prev.scienceBackground || "12th PCB (Biology)") : "",
             }));
         }
         setSubmitSuccess(false);
@@ -114,11 +126,15 @@ export default function CoursesPage() {
         setSubmitting(true);
         setSubmitError("");
 
+        const payload = isParamedicalCourse
+            ? formData
+            : { ...formData, paramedicalField: "", scienceBackground: "" };
+
         try {
             const res = await fetch("/api/courses/enquiry", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData),
+                body: JSON.stringify(payload),
             });
 
             const data = await res.json();
@@ -129,17 +145,7 @@ export default function CoursesPage() {
             }
 
             setSubmitSuccess(true);
-            setFormData({
-                name: "",
-                phone: "",
-                email: "",
-                city: "",
-                course: COURSES[0].title,
-                category: COURSES[0].category,
-                qualification: "10th Pass",
-                preferredBatch: "Morning (9 AM - 12 PM)",
-                message: "",
-            });
+            setFormData(initialFormState);
         } catch {
             setSubmitError("Network error. Please try again or reach out on WhatsApp.");
         } finally {
@@ -150,7 +156,7 @@ export default function CoursesPage() {
     const faqs = [
         {
             q: "Who is eligible to enroll in these vocational courses?",
-            a: "Our courses are open to everyone! Most programs (like Silayi, Basic Computing, Makeup, and Mehendi) welcome beginners of all educational backgrounds. Intermediate courses like Tally GST or Graphic Designing require basic 10th or 12th pass qualifications. Age is no barrier."
+            a: "Our courses are open to everyone! Most programs (like Silayi, Basic Computing, Makeup, and Mehendi) welcome beginners of all educational backgrounds. Intermediate and career programs like Tally GST, Graphic Designing, or Paramedical Sciences welcome 10th or 12th pass students (Science/PCB is preferred for Paramedical lab tracks, with full counseling provided). Age is no barrier."
         },
         {
             q: "How are the classes scheduled and conducted?",
@@ -189,7 +195,7 @@ export default function CoursesPage() {
                     </h1>
 
                     <p className="mt-4 sm:mt-6 text-base sm:text-lg text-[#4a6e6e] max-w-2xl mx-auto leading-relaxed">
-                        Practical, hands-on vocational courses designed to create immediate employment, self-reliance, and career growth. Choose from 10 industry-aligned courses.
+                        Practical, hands-on vocational and paramedical courses designed to create immediate employment, self-reliance, and career growth. Choose from {COURSES.length} industry-aligned courses.
                     </p>
 
                     {/* Quick CTA buttons */}
@@ -358,6 +364,11 @@ export default function CoursesPage() {
                                             <span className="px-2.5 py-0.5 rounded-md bg-[#2b7a78]/10 text-[#2b7a78] font-semibold">
                                                 {course.mode}
                                             </span>
+                                            {course.specializations && course.specializations.length > 0 && (
+                                                <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+                                                    {course.specializations.length} Fields Available
+                                                </span>
+                                            )}
                                         </div>
                                     </div>
 
@@ -402,7 +413,7 @@ export default function CoursesPage() {
                             {
                                 icon: BookOpen,
                                 title: "100% Practical Learning",
-                                desc: "No boring textbook memorization. Every student works directly on sewing machines, computers, makeup kits, or automotive tools."
+                                desc: "No boring textbook memorization. Every student works directly on sewing machines, computers, medical lab tools, makeup kits, or automotive tools."
                             },
                             {
                                 icon: Award,
@@ -584,6 +595,22 @@ export default function CoursesPage() {
                                 </div>
                             </div>
 
+                            {/* Specializations / Fields Available (e.g. Paramedical streams) */}
+                            {detailCourse.specializations && detailCourse.specializations.length > 0 && (
+                                <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-4">
+                                    <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                                        Specializations &amp; Fields Available
+                                    </h4>
+                                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                                        {detailCourse.specializations.map((spec, idx) => (
+                                            <span key={idx} className="px-2.5 py-1 bg-white text-emerald-800 border border-emerald-200 text-xs font-semibold rounded-lg shadow-xs">
+                                                {spec}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
                             {/* Skills Learned */}
                             <div>
                                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#7fa0a0] mb-2">
@@ -718,10 +745,14 @@ export default function CoursesPage() {
                                             value={formData.course}
                                             onChange={(e) => {
                                                 const found = COURSES.find((c) => c.title === e.target.value);
+                                                const nextCategory = found?.category || formData.category;
+                                                const isPara = found?.categorySlug === "paramedical";
                                                 setFormData({
                                                     ...formData,
                                                     course: e.target.value,
-                                                    category: found?.category || formData.category,
+                                                    category: nextCategory,
+                                                    paramedicalField: isPara ? (formData.paramedicalField || PARAMEDICAL_FIELDS[0]) : "",
+                                                    scienceBackground: isPara ? (formData.scienceBackground || "12th PCB (Biology)") : "",
                                                 });
                                             }}
                                             required
@@ -734,6 +765,51 @@ export default function CoursesPage() {
                                             ))}
                                         </select>
                                     </div>
+
+                                    {/* Paramedical-Specific Fields */}
+                                    {isParamedicalCourse && (
+                                        <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                                            <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                                                Paramedical Program Preferences
+                                            </p>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                <div>
+                                                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4a6e6e] mb-1">
+                                                        Paramedical Field / Track *
+                                                    </label>
+                                                    <select
+                                                        value={formData.paramedicalField}
+                                                        onChange={(e) => setFormData({ ...formData, paramedicalField: e.target.value })}
+                                                        required
+                                                        className="w-full px-3 py-2.5 bg-white border border-emerald-200 rounded-xl text-base sm:text-sm text-[#1a3a3a] focus:outline-none focus:border-[#2b7a78] shadow-sm"
+                                                    >
+                                                        {PARAMEDICAL_FIELDS.map((field) => (
+                                                            <option key={field} value={field}>
+                                                                {field}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#4a6e6e] mb-1">
+                                                        Academic / Science Stream
+                                                    </label>
+                                                    <select
+                                                        value={formData.scienceBackground}
+                                                        onChange={(e) => setFormData({ ...formData, scienceBackground: e.target.value })}
+                                                        className="w-full px-3 py-2.5 bg-white border border-emerald-200 rounded-xl text-base sm:text-sm text-[#1a3a3a] focus:outline-none focus:border-[#2b7a78] shadow-sm"
+                                                    >
+                                                        <option value="12th PCB (Biology)">12th PCB (Biology)</option>
+                                                        <option value="12th Other Stream (PCM / Arts / Commerce)">12th Other Stream</option>
+                                                        <option value="10th Pass">10th Pass</option>
+                                                        <option value="Graduate">Graduate</option>
+                                                        <option value="Healthcare Volunteer / Experience">Healthcare Experience</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
 
                                     {/* Full Name & Phone Number */}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
