@@ -208,7 +208,7 @@ export default function CoursesPage() {
                         </a>
                         <button
                             onClick={() => handleOpenEnquiry()}
-                            className="px-6 sm:px-8 py-3.5 bg-white hover:bg-slate-50 text-[#2b7a78] border border-[#2b7a78]/30 font-bold text-sm uppercase tracking-wider rounded-full shadow-sm hover:shadow transition-all duration-300 flex items-center gap-2"
+                            className="px-6 sm:px-8 py-3.5 bg-white hover:bg-slate-50 text-[#2b7a78] border border-[#2b7a78]/30 font-bold text-sm uppercase tracking-wider rounded-full shadow-sm hover:shadow active:scale-95 transition-all duration-150 flex items-center gap-2 cursor-pointer"
                         >
                             <Phone className="w-4 h-4 text-[#d4868e]" />
                             Book Counseling
@@ -375,17 +375,19 @@ export default function CoursesPage() {
                                     {/* Action Buttons */}
                                     <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
                                         <button
+                                            type="button"
                                             onClick={() => setDetailCourse(course)}
-                                            className="flex-1 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-[#1a3a3a] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors text-center"
+                                            className="flex-1 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-95 text-[#1a3a3a] text-xs font-bold uppercase tracking-wider rounded-xl transition-all duration-150 text-center cursor-pointer"
                                         >
                                             View Syllabus
                                         </button>
                                         <button
+                                            type="button"
                                             onClick={() => handleOpenEnquiry(course)}
-                                            className="flex-1 py-2.5 px-3 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md shadow-[#2b7a78]/20 hover:shadow-lg transition-all text-center flex items-center justify-center gap-1"
+                                            className="group/btn flex-1 py-2.5 px-3 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md shadow-[#2b7a78]/20 hover:shadow-lg transition-all duration-150 text-center flex items-center justify-center gap-1 cursor-pointer"
                                         >
                                             <span>Enquire Now</span>
-                                            <ArrowRight className="w-3.5 h-3.5" />
+                                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
                                         </button>
                                     </div>
                                 </div>
@@ -495,8 +497,9 @@ export default function CoursesPage() {
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-3">
                         <button
+                            type="button"
                             onClick={() => handleOpenEnquiry()}
-                            className="px-6 py-3 bg-white text-[#1a5c5a] font-bold text-xs uppercase tracking-wider rounded-full shadow hover:bg-slate-100 transition-all"
+                            className="px-6 py-3 bg-white text-[#1a5c5a] font-bold text-xs uppercase tracking-wider rounded-full shadow hover:bg-slate-100 active:scale-95 transition-all duration-150 cursor-pointer"
                         >
                             Request A Call Back
                         </button>
@@ -516,12 +519,12 @@ export default function CoursesPage() {
             {/* Course Details Modal Drawer */}
             {detailCourse && (
                 <div
-                    className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4 overscroll-contain animate-in fade-in duration-200"
+                    className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4 overscroll-contain animate-modal-backdrop"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) setDetailCourse(null);
                     }}
                 >
-                    <div className="bg-white rounded-t-[28px] sm:rounded-3xl max-w-2xl w-full max-h-[92dvh] sm:max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-in slide-in-from-bottom-4 sm:slide-in-from-bottom-0 duration-200">
+                    <div className="bg-white rounded-t-[28px] sm:rounded-3xl max-w-2xl w-full max-h-[92dvh] sm:max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-modal-panel">
                         {/* Header Image */}
                         <div className="relative h-44 sm:h-64 w-full bg-slate-900 shrink-0">
                             <Image
@@ -651,15 +654,16 @@ export default function CoursesPage() {
                             {/* Bottom CTA & Close Option */}
                             <div className="pt-2 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3">
                                 <button
+                                    type="button"
                                     onClick={() => {
                                         const c = detailCourse;
                                         setDetailCourse(null);
                                         handleOpenEnquiry(c);
                                     }}
-                                    className="w-full sm:flex-1 py-3.5 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer"
+                                    className="group/btn w-full sm:flex-1 py-3.5 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] active:scale-[0.98] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all duration-150 text-center flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                     <span>Apply For This Course Now</span>
-                                    <ArrowRight className="w-4 h-4" />
+                                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
                                 </button>
                                 <button
                                     onClick={() => setDetailCourse(null)}
@@ -676,12 +680,12 @@ export default function CoursesPage() {
             {/* Course Enquiry Modal */}
             {formOpen && (
                 <div
-                    className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4 overscroll-contain animate-in fade-in duration-200"
+                    className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4 overscroll-contain animate-modal-backdrop"
                     onClick={(e) => {
                         if (e.target === e.currentTarget) setFormOpen(false);
                     }}
                 >
-                    <div className="bg-white rounded-t-[28px] sm:rounded-3xl max-w-lg w-full max-h-[92dvh] sm:max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-in slide-in-from-bottom-4 sm:slide-in-from-bottom-0 duration-200">
+                    <div className="bg-white rounded-t-[28px] sm:rounded-3xl max-w-lg w-full max-h-[92dvh] sm:max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-modal-panel">
                         {/* Sticky Header - NEVER scrolls away on phone! */}
                         <div className="bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] px-5 py-4 sm:p-6 text-white shrink-0 sticky top-0 z-20 shadow-md">
                             {/* Mobile Drag Indicator Pill */}
@@ -926,7 +930,7 @@ export default function CoursesPage() {
                                     <button
                                         type="submit"
                                         disabled={submitting}
-                                        className="w-full py-3.5 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                                        className="w-full py-3.5 bg-gradient-to-r from-[#2b7a78] to-[#1a5c5a] hover:from-[#1a5c5a] hover:to-[#2b7a78] active:scale-[0.98] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all duration-150 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                                     >
                                         {submitting ? (
                                             <>
